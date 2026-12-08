@@ -28,9 +28,10 @@ jobs:
       - name: Check the rules
         run: python check_rules.py
 
+      # A visible browser on a pretend screen (xvfb). The shop may not show its pages to a headless one.
       - name: Run the tests
         run: >
-          pytest -v
+          xvfb-run pytest -v --headed
           --junitxml=reports/results.xml
           --screenshot only-on-failure
           --tracing retain-on-failure

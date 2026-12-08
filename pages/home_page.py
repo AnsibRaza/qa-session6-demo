@@ -23,7 +23,8 @@ class HomePage:
         self.page.goto(SHOP_URL)
 
         # Typing before the products have loaded can be ignored, so wait for them first.
-        expect(self.product_names.first).to_be_visible()
+        # wait_for() fails with a timeout, so a page that never loads can't pass as an xfail.
+        self.product_names.first.wait_for()
 
     def search(self, search_word):
         self.search_box.fill(search_word)
