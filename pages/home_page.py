@@ -11,7 +11,7 @@ from pages.product_details_page import ProductDetailsPage
 class HomePage:
     def __init__(self, page):
         self.page = page
-        self.search_box = page.locator('[data-test="search-field"]')
+        self.search_box = page.locator('[data-test="search-query"]')
         self.search_button = page.locator('[data-test="search-submit"]')
         self.search_caption = page.locator('[data-test="search-caption"]')
         self.no_results = page.locator('[data-test="no-results"]')
