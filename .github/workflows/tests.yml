@@ -1,0 +1,52 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Check the rules
+        run: python check_rules.py
+
+      # pytest.ini asks for a visible browser, so Linux needs a virtual screen.
+      - name: Run the tests
+        run: >
+          xvfb-run pytest -v
+          --junitxml=reports/results.xml
+          --screenshot only-on-failure
+          --tracing retain-on-failure
+          --output test-results
+
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: python summary.py reports/results.xml >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the evidence
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: test-evidence
+          path: |
+            reports/
+            test-results/
+          retention-days: 7
