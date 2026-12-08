@@ -28,10 +28,9 @@ jobs:
       - name: Check the rules
         run: python check_rules.py
 
-      # pytest.ini asks for a visible browser, so Linux needs a virtual screen.
       - name: Run the tests
         run: >
-          xvfb-run pytest -v
+          pytest -v
           --junitxml=reports/results.xml
           --screenshot only-on-failure
           --tracing retain-on-failure
