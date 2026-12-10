@@ -9,7 +9,7 @@ class ProductDetailsPage:
         # The home page's product list uses the same data-test value, on smaller headings.
         # The h1 is the big heading of this page, so it only matches here.
         self.name = page.locator('h1[data-test="product-name"]')
-        self.unit_price = page.locator('[data-test="price-per-unit"]')
+        self.unit_price = page.locator('[data-test="unit-price"]')
         self.quantity_box = page.locator('[data-test="quantity"]')
         self.add_to_cart_button = page.locator('[data-test="add-to-cart"]')
         self.cart_badge = page.locator('[data-test="cart-quantity"]')
