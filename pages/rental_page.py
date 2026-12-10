@@ -11,7 +11,7 @@ class RentalPage:
         self.categories_menu = page.locator('[data-test="nav-categories"]')
         self.rentals_link = page.locator('[data-test="nav-rentals"]')
         self.machine_cards = page.locator('[data-test^="product-"]')
-        self.machine_names = self.machine_cards.locator("h5.card-title")
+        self.machine_names = self.machine_cards.locator("h5.card")
         self.machine_images = self.machine_cards.locator("img")
         self.machine_descriptions = self.machine_cards.locator("h5.card-title + p")
         self.machine_name = page.locator('[data-test="product-name"]')
